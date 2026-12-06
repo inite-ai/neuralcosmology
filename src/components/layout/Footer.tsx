@@ -32,11 +32,20 @@ const SISTER: Record<SupportedLocale, { eyebrow: string; body: string; cta: stri
   },
 };
 
+// Музыкальный проект того же автора и его две книги о музыке.
+const MUSIC: Record<SupportedLocale, { eyebrow: string; body: string; cta: string }> = {
+  en: { eyebrow: "Music", body: "Nobody Quits is my electronic music project, played live with AI agents. Its site has my two books on music: how machines learned to make it, and the dance floor as a model of society.", cta: "Visit nobody-quits.com" },
+  ru: { eyebrow: "Музыка", body: "Nobody Quits — мой электронный проект, который я играю вживую с ИИ-агентами. На его сайте две мои книги о музыке: как машины научились её делать и танцпол как модель общества.", cta: "Открыть nobody-quits.com" },
+  pt: { eyebrow: "Música", body: "Nobody Quits é o meu projeto de música eletrônica, tocado ao vivo com agentes de IA. O site traz os meus dois livros sobre música: como as máquinas aprenderam a fazê-la e a pista como modelo da sociedade.", cta: "Abrir nobody-quits.com" },
+  es: { eyebrow: "Música", body: "Nobody Quits es mi proyecto de música electrónica, que toco en directo con agentes de IA. Su sitio reúne mis dos libros sobre música: cómo las máquinas aprendieron a hacerla y la pista como modelo de la sociedad.", cta: "Abrir nobody-quits.com" },
+};
+
 export default function Footer({ locale }: { locale: SupportedLocale }) {
   const dict = getDict(locale);
   const pathname = usePathname();
   if (pathname && /^\/[a-z]{2}\/read\/[^/]+\/[^/]+/.test(pathname)) return null;
   const sister = SISTER[locale];
+  const music = MUSIC[locale];
   const cols = [
     {
       title: dict.footer.columns.read,
@@ -132,6 +141,20 @@ export default function Footer({ locale }: { locale: SupportedLocale }) {
               className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-sm hairline border-fg/70 px-5 label text-fg hover:bg-fg hover:text-bg transition-colors"
             >
               {sister.cta} →
+            </a>
+          </div>
+
+          <div className="flex flex-col gap-4 rule-t py-8 md:flex-row md:items-center md:justify-between md:px-10">
+            <div className="min-w-0">
+              <p className="label text-primary mb-2">{music.eyebrow}</p>
+              <p className="max-w-2xl text-sm leading-relaxed text-fg-secondary">{music.body}</p>
+            </div>
+            <a
+              href="https://nobody-quits.com"
+              rel="me noopener"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-sm hairline border-fg/70 px-5 label text-fg hover:bg-fg hover:text-bg transition-colors"
+            >
+              {music.cta} →
             </a>
           </div>
 

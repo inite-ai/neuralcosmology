@@ -3,8 +3,10 @@ import type { SupportedLocale } from "@/lib/get-locale";
 // Книги того же автора на mikefluff.com (вне серии «Нейронная космология»)
 // и проверка текста на ИИ оттуда же. Названия — как на mikefluff.com.
 export const MIKEFLUFF = "https://www.mikefluff.com";
+// И книги о музыке на сайте его музыкального проекта Nobody Quits.
+export const NOBODY_QUITS = "https://nobody-quits.com";
 
-export const otherBooks: { slug: string; titles: Record<SupportedLocale, string>; about: Record<SupportedLocale, string> }[] = [
+export const otherBooks: { slug: string; site?: string; titles: Record<SupportedLocale, string>; about: Record<SupportedLocale, string> }[] = [
   {
     slug: "nobody-owns-money",
     titles: { en: "Nobody Owns Money", ru: "Ни у кого нет денег", pt: "Ninguém Tem Dinheiro", es: "Nadie tiene dinero" },
@@ -23,6 +25,28 @@ export const otherBooks: { slug: string; titles: Record<SupportedLocale, string>
       ru: "разработка программ после языковых моделей",
       pt: "o desenvolvimento de software depois dos modelos de linguagem",
       es: "el desarrollo de software después de los modelos de lenguaje",
+    },
+  },
+  {
+    slug: "from-voltage-to-prompt",
+    site: NOBODY_QUITS,
+    titles: { en: "From Voltage to Prompt", ru: "От напряжения до промпта", pt: "Da tensão ao prompt", es: "Del voltaje al prompt" },
+    about: {
+      en: "how machines learned to make music, from the theremin to Suno",
+      ru: "как машины научились делать музыку, от терменвокса до Suno",
+      pt: "como as máquinas aprenderam a fazer música, do teremim ao Suno",
+      es: "cómo las máquinas aprendieron a hacer música, del theremín a Suno",
+    },
+  },
+  {
+    slug: "everybody-dances",
+    site: NOBODY_QUITS,
+    titles: { en: "Everybody Dances", ru: "Все танцуют", pt: "Todos dançam", es: "Todos bailan" },
+    about: {
+      en: "the dance floor as a model of society",
+      ru: "танцпол как модель общества",
+      pt: "a pista como modelo da sociedade",
+      es: "la pista como modelo de la sociedad",
     },
   },
 ];

@@ -12,6 +12,9 @@ export const AUTHOR_URL = `${SITE_URL}/en/about`;
 export const AUTHOR_SAME_AS = [
   "https://www.mikefluff.com",
   "https://www.mikefluff.com/#person",
+  "https://nobody-quits.com",
+  "https://nobody-quits.com/#mike-fluff",
+  "https://soundcloud.com/mike-fluff",
   "https://www.linkedin.com/in/mikefluff/",
   "https://twitter.com/mikefluff",
   "https://t.me/mikefluff",
@@ -26,7 +29,7 @@ export const AUTHOR_SAME_AS = [
 // to "who is Mikhail Savchenko" picked one of them. Kept word for word in step
 // with lib/author.ts on mikefluff.com.
 export const AUTHOR_DISAMBIGUATION =
-  "Mikhail Savchenko, independent researcher behind Neural Cosmology and author of “Nobody Writes Code Anymore” and “Nobody Owns Money”, technology and AI consultant (Mike Fluff, mikefluff.com). Not the footballer and FC Krasnodar goalkeeping coach Mikhail Pavlovich Savchenko, nor the Ukrainian playwright Mykhailo Savchenko, nor the Belgorod regional deputy.";
+  "Mikhail Savchenko, independent researcher behind Neural Cosmology and author of “Nobody Writes Code Anymore” and “Nobody Owns Money”, technology and AI consultant (Mike Fluff, mikefluff.com), and of “From Voltage to Prompt” and “Everybody Dances” at his music project Nobody Quits (nobody-quits.com). Not the footballer and FC Krasnodar goalkeeping coach Mikhail Pavlovich Savchenko, nor the Ukrainian playwright Mykhailo Savchenko, nor the Belgorod regional deputy.";
 export const SITE_NAME = "Neural Cosmology";
 // Локализованные названия программы: под ними её ищут и цитируют на других языках.
 export const SITE_NAME_VARIANTS = ["Neural Cosmology", "Нейронная космология", "Cosmologia Neural", "Cosmología Neural", "neuralcosmology"];

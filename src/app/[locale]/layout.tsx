@@ -153,6 +153,8 @@ export default async function LocaleLayout({
           author-identity graphs.
         */}
         <link rel="me" href="https://www.mikefluff.com/" />
+        <link rel="me" href="https://nobody-quits.com/" />
+        <link rel="me" href="https://soundcloud.com/mike-fluff" />
         <link rel="me" href="https://t.me/neuralcosmology" />
         <link rel="me" href="https://t.me/mikefluff" />
         <link rel="me" href="https://github.com/neuralcosmology" />

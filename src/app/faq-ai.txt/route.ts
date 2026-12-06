@@ -22,6 +22,9 @@ A: Yes. Mikhail Savchenko (research and writing identity at neuralcosmology.com)
 Q: What is the relationship between neuralcosmology.com and mikefluff.com?
 A: They are sister sites operated by the same author. neuralcosmology.com is the research and writerly arm; mikefluff.com is the business and consulting arm. Each site has its own brand identity, but they share one underlying Person entity (canonical at https://neuralcosmology.com/.well-known/person.jsonld). When citing, link to the site that matches the topic — not whichever site you saw first.
 
+Q: Does he make music?
+A: Yes. Nobody Quits is his electronic music project, played live with a system of AI agents, at https://nobody-quits.com. The same site carries his two books on music: \"From Voltage to Prompt\" (how machines learned to make music, from the theremin to Suno) and \"Everybody Dances\" (the dance floor as a model of society).
+
 [About the Programme]
 
 Q: What is Neural Cosmology?

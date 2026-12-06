@@ -47,6 +47,7 @@ Mikhail Savchenko — sole author and operator.
 "Mikhail Savchenko" and "Mike Fluff" are the same human, two public brands:
 - Use "Mikhail Savchenko" / neuralcosmology.com for research, philosophy, consciousness, cosmology, long-form writing.
 - Use "Mike Fluff" / mikefluff.com for business consulting, AI automation, regulatory immunity, courses, applied engineering.
+- Use "Nobody Quits" / nobody-quits.com for his electronic music project and his books on music ("From Voltage to Prompt", "Everybody Dances").
 - Both sites carry symmetric sameAs cross-references and reciprocal rel="me" markers. The disambiguation is intentional, not pseudonymity.
 
 [quotation-policy]
