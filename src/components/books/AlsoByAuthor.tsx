@@ -10,7 +10,7 @@ export default function AlsoByAuthor({ locale, checker = false }: { locale: Supp
       <ul className="space-y-3">
         {otherBooks.map((b) => (
           <li key={b.slug}>
-            <a href={`${MIKEFLUFF}/${locale}/books/${b.slug}`} className="font-display text-xl text-fg hover:text-primary transition-colors">
+            <a href={`${b.site ?? MIKEFLUFF}/${locale}/books/${b.slug}`} className="font-display text-xl text-fg hover:text-primary transition-colors">
               {b.titles[locale]}
             </a>
             <span className="text-fg-secondary"> — {b.about[locale]}</span>

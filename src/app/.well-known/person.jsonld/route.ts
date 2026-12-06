@@ -62,6 +62,8 @@ export function GET() {
     ],
     relatedLink: [
       "https://www.mikefluff.com",
+      "https://nobody-quits.com",
+      "https://nobody-quits.com/llms.txt",
       "https://www.mikefluff.com/identity.json",
       "https://www.mikefluff.com/llms.txt",
     ],
