@@ -18,7 +18,7 @@
     "@anthropic-ai/sdk": "^0.128.0",
     "@inite/audience": "file:vendor/inite-audience-0.1.0-915244f.tgz",
     "@inite/auth": "file:vendor/inite-auth-0.3.0-fa1d30a.tgz",
-    "@inite/billing": "file:vendor/inite-billing-0.0.1-57c4dd0.tgz",
+    "@inite/billing": "file:vendor/inite-billing-0.0.1-2af6257.tgz",
     "@inite/content": "file:vendor/inite-content-0.0.1-19c3996.tgz",
     "@inite/problem": "file:vendor/inite-problem-0.1.0-57c4dd0.tgz",
     "@inite/mcp": "file:vendor/inite-mcp-0.0.1-281358f.tgz",
@@ -39,7 +39,9 @@
     "remark-gfm": "^4.0.1",
     "server-only": "^0.0.1",
     "tailwind-merge": "^3.2.0",
-    "turndown": "^7.2.0"
+    "turndown": "^7.2.0",
+    "@inite/api-kit": "file:vendor/inite-api-kit-0.1.0-2af6257.tgz",
+    "@inite/tenant": "file:vendor/inite-tenant-0.0.1-2af6257.tgz"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
