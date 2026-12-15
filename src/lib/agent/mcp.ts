@@ -103,7 +103,7 @@ export const accountAudiences = () => {
 const localeSchema = { type: "string", enum: [...SUPPORTED_LOCALES], description: "Language: en, ru, pt or es." };
 
 function tools(ctx: Ctx) {
-  const list = [
+  const list: Omit<SiteTool<Ctx>, "call">[] = [
     {
       name: "search",
       title: "Search the site",
