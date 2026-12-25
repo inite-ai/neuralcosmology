@@ -16,13 +16,15 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.128.0",
-    "@inite/audience": "file:vendor/inite-audience-0.1.0-915244f.tgz",
-    "@inite/auth": "file:vendor/inite-auth-0.3.0-fa1d30a.tgz",
-    "@inite/billing": "file:vendor/inite-billing-0.0.1-2af6257.tgz",
-    "@inite/content": "file:vendor/inite-content-0.0.1-19c3996.tgz",
-    "@inite/problem": "file:vendor/inite-problem-0.1.0-57c4dd0.tgz",
-    "@inite/mcp": "file:vendor/inite-mcp-0.0.1-281358f.tgz",
-    "@inite/reader": "file:vendor/inite-reader-0.1.0-281358f.tgz",
+    "@inite/api-kit": "npm:@inite-ai/api-kit@0.1.0-g0e52839",
+    "@inite/audience": "npm:@inite-ai/audience@0.1.0-g0e52839",
+    "@inite/auth": "npm:@inite-ai/auth@0.3.0-g0e52839",
+    "@inite/billing": "npm:@inite-ai/billing@0.1.0-g0e52839",
+    "@inite/content": "npm:@inite-ai/content@0.0.1-g0e52839",
+    "@inite/mcp": "npm:@inite-ai/mcp@0.0.1-g0e52839",
+    "@inite/problem": "npm:@inite-ai/problem@0.1.0-g0e52839",
+    "@inite/reader": "npm:@inite-ai/reader@0.1.0-g0e52839",
+    "@inite/tenant": "npm:@inite-ai/tenant@0.0.1-g0e52839",
     "@radix-ui/react-slot": "^1.2.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -39,9 +41,7 @@
     "remark-gfm": "^4.0.1",
     "server-only": "^0.0.1",
     "tailwind-merge": "^3.2.0",
-    "turndown": "^7.2.0",
-    "@inite/api-kit": "file:vendor/inite-api-kit-0.1.0-2af6257.tgz",
-    "@inite/tenant": "file:vendor/inite-tenant-0.0.1-2af6257.tgz"
+    "turndown": "^7.2.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

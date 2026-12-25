@@ -123,11 +123,13 @@ AI agents can read the site and buy books for a reader:
 
 In ChatGPT, Claude and other clients that show MCP Apps, `list_books` comes as a card with covers, prices and a Buy button, and `create_checkout` as an order card with every way to pay (INITE wallet, card or PIX). Other clients get the same data as text.
 
-The plumbing comes from the shared INITE packages (inite-shared): `@inite/mcp/site`, `@inite/billing/purchases` and `@inite/content/ai`. This site builds with npm, so they live as tarballs in `vendor/`. To update them from inite-shared `main`:
+The plumbing comes from the shared INITE packages (inite-shared): `@inite/mcp/site`, `@inite/billing/purchases` and `@inite/content/ai`. They are installed from GitHub Packages under the `@inite-ai` scope (`.npmrc` names the registry; `package.json` aliases each one, `"@inite/<pkg>": "npm:@inite-ai/<pkg>@<version>"`). Installing needs a token with `read:packages` in your own `~/.npmrc`:
 
-```bash
-node scripts/sync-inite-shared.mjs   # then commit vendor/, package.json, package-lock.json
 ```
+//npm.pkg.github.com/:_authToken=<token>
+```
+
+CI and the image build read it from the secret `INITE_PACKAGES_TOKEN`; the Docker build takes it as a build secret (`docker build --secret id=npmrc,src=$HOME/.npmrc .`). To move to a newer build, change the versions in `package.json` and run `npm install`.
 
 ### MCP version
 

@@ -1,8 +1,8 @@
 import "server-only";
 import { createBillingPurchases, type BillingPurchases } from "@inite/billing/purchases";
 
-// Биллинг INITE для сайта: общий клиент из inite-shared (@inite/billing/purchases,
-// в vendor/ через scripts/sync-inite-shared.mjs). Гостевой id —
+// Биллинг INITE для сайта: общий клиент @inite/billing/purchases (ставится из
+// реестра пакетов, см. README). Гостевой id —
 // neuralcosmology:<sha256(email)[:32]>, как и раньше.
 //
 // Оплата из кошелька INITE выключена, пока не задан WALLET_PAY_ENABLED=1:
