@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 # Use the official Node.js 20 image as base
 FROM node:20-alpine AS base
 
@@ -8,10 +9,14 @@ RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
 # Install dependencies based on the preferred package manager
-COPY package.json package-lock.json* ./
-# Модули inite-shared тарболами (scripts/sync-inite-shared.mjs)
-COPY vendor ./vendor
-RUN npm ci
+COPY package.json package-lock.json* .npmrc ./
+# Shared @inite packages come from GitHub Packages (.npmrc names the
+# registry). The token is a build secret, mounted for this step only, so it
+# is in no layer and not in the image:
+#   docker build --secret id=npmrc,src=$HOME/.npmrc .
+# where the file holds `//npm.pkg.github.com/:_authToken=<token>`.
+RUN --mount=type=secret,id=npmrc,target=/root/.npmrc,required=true \
+    npm ci
 
 # Rebuild the source code only when needed
 FROM base AS builder

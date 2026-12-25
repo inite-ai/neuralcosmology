@@ -27,6 +27,18 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
+    # The image installs shared @inite packages from GitHub Packages (.npmrc).
+    # Without the token the build would fail inside `npm ci`; say which
+    # secret is missing instead.
+    - name: Registry token is set
+      env:
+        INITE_PACKAGES_TOKEN: ${{ secrets.INITE_PACKAGES_TOKEN }}
+      run: |
+        if [ -z "$INITE_PACKAGES_TOKEN" ]; then
+          echo "::error::The secret INITE_PACKAGES_TOKEN is not set (a token with read:packages for the inite-ai organisation). The site cannot install its @inite-ai packages without it."
+          exit 1
+        fi
+
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v3
 
@@ -61,6 +73,23 @@ jobs:
         platforms: linux/amd64
         build-args: |
           NEXT_PUBLIC_SITE_URL=https://neuralcosmology.com
+        # A build secret: mounted for the install step, in no layer.
+        secrets: |
+          "npmrc=//npm.pkg.github.com/:_authToken=${{ secrets.INITE_PACKAGES_TOKEN }}"
+
+    # The token must not have reached the image.
+    - name: Image carries no registry token
+      env:
+        IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/neurocosmology:${{ github.sha }}
+      run: |
+        docker pull -q "$IMAGE"
+        docker run --rm --user 0 --entrypoint sh "$IMAGE" -c '
+          for f in /root/.npmrc /home/*/.npmrc /app/.npmrc; do
+            [ -f "$f" ] || continue
+            if grep -q "_authToken\|_auth=\|_password" "$f"; then echo "token found in $f"; exit 1; fi
+          done
+          [ ! -e /root/.npmrc ] || { echo "/root/.npmrc is in the image"; exit 1; }
+          echo "no registry token in the image"'
 
     - name: Build info
       run: |
