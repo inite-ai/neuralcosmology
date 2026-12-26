@@ -2,7 +2,8 @@ version: '3.8'
 
 services:
   neurocosmology:
-    image: ${DOCKERHUB_USERNAME}/neurocosmology:latest
+    # The released image, by commit (the deploy workflow pushes it to the private registry).
+    image: ghcr.io/inite-ai/neurocosmology:${IMAGE_TAG:?set IMAGE_TAG to a released commit}
     container_name: neurocosmology
     restart: unless-stopped
     expose:
