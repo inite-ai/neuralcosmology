@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 import type { SupportedLocale } from "@/lib/get-locale";
@@ -24,6 +24,11 @@ export function Wordmark({ locale, className }: { locale: SupportedLocale; class
 
 export default function Header({ locale }: { locale: SupportedLocale }) {
   const pathname = usePathname();
+  return <PageHeader key={pathname} locale={locale} pathname={pathname} />;
+}
+
+function PageHeader({ locale, pathname }: { locale: SupportedLocale; pathname: string }) {
+  const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const dict = getDict(locale);
   const m = menuLabel[locale];
@@ -33,10 +38,7 @@ export default function Header({ locale }: { locale: SupportedLocale }) {
   // На главной (с md) шапка спрятана, пока виден scroll-hero — навигация живёт на кадре.
   const [heroPassed, setHeroPassed] = useState(!isHome);
   useEffect(() => {
-    if (!isHome) {
-      setHeroPassed(true);
-      return;
-    }
+    if (!isHome) return;
     const hero = document.querySelector("[data-hero]");
     const check = () => setHeroPassed(!hero || hero.getBoundingClientRect().bottom < 90);
     check();
@@ -55,15 +57,20 @@ export default function Header({ locale }: { locale: SupportedLocale }) {
   })();
   const switchHref = (l: SupportedLocale) => `/${l}${pathWithoutLocale === "/" ? "" : pathWithoutLocale}`;
 
-  useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
+    const menu = dialog.current;
+    if (!menu) return;
+    const previous = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    menu.showModal();
+    const wide = window.matchMedia("(min-width: 80rem)");
+    const close = () => setOpen(false);
+    wide.addEventListener("change", close);
     return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      wide.removeEventListener("change", close);
+      menu.close();
+      document.documentElement.style.overflow = previous;
     };
   }, [open]);
 
@@ -146,7 +153,7 @@ export default function Header({ locale }: { locale: SupportedLocale }) {
 
       {open &&
         createPortal(
-          <div id="site-menu" role="dialog" aria-modal="true" aria-label={m.open} className="fixed inset-0 z-[70] flex flex-col bg-bg text-fg xl:hidden">
+          <dialog ref={dialog} onCancel={() => setOpen(false)} id="site-menu" aria-label={m.open} className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none flex-col bg-bg p-0 text-fg open:flex">
             <div className="flex h-14 shrink-0 items-center justify-between px-5 rule-b">
               <Wordmark locale={locale} />
               <button type="button" onClick={() => setOpen(false)} className="-mr-2 inline-flex min-h-11 items-center gap-3 px-2 label text-fg">
@@ -198,7 +205,7 @@ export default function Header({ locale }: { locale: SupportedLocale }) {
                 info@neuralcosmology.com
               </a>
             </div>
-          </div>,
+          </dialog>,
           document.body,
         )}
     </header>

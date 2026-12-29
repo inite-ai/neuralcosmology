@@ -11,10 +11,10 @@ const READER_ROUTE = /^\/[a-z]{2}\/read\/[^/]+\/[^/]+/;
 const BANNER_ID = "library-2026-09";
 
 const BANNER: Record<SupportedLocale, { lead: string; more: string; cta: string; close: string }> = {
-  en: { lead: "New: the online library.", more: "The opening chapters of every book are free.", cta: "Start reading", close: "Dismiss" },
-  ru: { lead: "Новое: онлайн-библиотека.", more: "Первые главы всех книг открыты бесплатно.", cta: "Читать", close: "Закрыть" },
-  pt: { lead: "Novo: a biblioteca online.", more: "Os primeiros capítulos de todos os livros são gratuitos.", cta: "Ler agora", close: "Fechar" },
-  es: { lead: "Nuevo: la biblioteca en línea.", more: "Los primeros capítulos de todos los libros son gratis.", cta: "Leer", close: "Cerrar" },
+  en: { lead: "Online library", more: "The opening chapters of every book are free.", cta: "Start reading", close: "Dismiss" },
+  ru: { lead: "Онлайн-библиотека", more: "Первые главы всех книг открыты бесплатно.", cta: "Читать", close: "Закрыть" },
+  pt: { lead: "Biblioteca online", more: "Os primeiros capítulos de todos os livros são gratuitos.", cta: "Ler agora", close: "Fechar" },
+  es: { lead: "Biblioteca en línea", more: "Los primeros capítulos de todos los libros son gratis.", cta: "Leer", close: "Cerrar" },
 };
 
 export function AnnouncementBar({ locale }: { locale: SupportedLocale }) {
@@ -40,13 +40,13 @@ export function AnnouncementBar({ locale }: { locale: SupportedLocale }) {
 
   if (inReader) return null;
   return (
-    <div className="announcement fixed inset-x-0 top-0 z-[60] flex h-(--banner-h) items-center justify-center overflow-hidden bg-bg rule-b px-12 text-sm text-fg [.banner-off_&]:hidden">
-      <p className="truncate">
-        <span>{t.lead}</span>
-        <span className="mx-2 hidden text-muted sm:inline">·</span>
-        <span className="hidden text-muted sm:inline">{t.more}</span>
+    <div className="announcement fixed inset-x-0 top-0 z-[60] flex h-(--banner-h) items-center justify-center overflow-hidden bg-bg rule-b pl-3 pr-12 sm:px-12 text-sm text-fg [.banner-off_&]:hidden">
+      <p className="flex min-w-0 items-center">
+        <span className="truncate">{t.lead}</span>
+        <span className="mx-2 hidden text-muted lg:inline">·</span>
+        <span className="hidden text-muted lg:inline">{t.more}</span>
         <span className="mx-2 text-muted">·</span>
-        <Link href={`/${locale}/books`} className="underline decoration-primary underline-offset-4 hover:text-primary">
+        <Link href={`/${locale}/books`} className="shrink-0 inline-flex min-h-11 items-center underline decoration-primary underline-offset-4 hover:text-primary">
           {t.cta}
         </Link>
       </p>
@@ -54,7 +54,7 @@ export function AnnouncementBar({ locale }: { locale: SupportedLocale }) {
         type="button"
         aria-label={t.close}
         onClick={dismiss}
-        className="absolute right-2 inline-flex h-9 w-9 items-center justify-center text-muted hover:text-fg"
+        className="absolute right-2 inline-flex h-11 w-11 items-center justify-center text-muted hover:text-fg"
       >
         ×
       </button>

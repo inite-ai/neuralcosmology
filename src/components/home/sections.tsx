@@ -48,15 +48,15 @@ export function HomeHero({ locale }: { locale: SupportedLocale }) {
   const [claim, clause] = splitClause(t.subhead);
 
   const card = (
-    <div className="hero-glass w-full p-6 md:w-[560px] md:p-8">
+    <div className="hero-glass w-full p-5 md:w-[560px] md:p-8">
       <p className="label opacity-75">
         {t.headline} · {AUTHOR[locale]}
       </p>
-      <h1 className="mt-4 font-display text-[clamp(2.125rem,7.5vw,3rem)] leading-[1.04] tracking-[-0.02em] text-balance">
+      <h1 className="mt-4 font-display text-[clamp(1.625rem,7.5vw,3rem)] [overflow-wrap:anywhere] leading-[1.04] tracking-[-0.02em] text-balance">
         {claim} {clause && <em className="italic opacity-80">{clause}</em>}
       </h1>
       <p className="mt-4 hidden text-base leading-relaxed opacity-80 sm:block">{t.subheadExtra}</p>
-      <div className="mt-6 grid grid-cols-2 gap-2">
+      <div className="mt-6 grid grid-cols-[.8fr_1.2fr] gap-2 sm:grid-cols-2">
         <Link
           href={`/${locale}/science`}
           className="inline-flex min-h-11 items-center justify-center rounded-sm border border-current/60 label opacity-90 transition-opacity hover:opacity-100 md:min-h-10"
