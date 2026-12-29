@@ -47,7 +47,7 @@ export default function ScrollHero({ card, pills, caption = "PL. 01 · cosmic we
   }, []);
 
   return (
-    <section ref={wrap} aria-label="Introduction" data-hero className="relative pt-14 md:h-[210vh] md:pt-0">
+    <section ref={wrap} aria-label="Introduction" data-hero className="relative md:h-[210vh]">
       <div className="relative overflow-hidden md:sticky md:top-(--banner-h) md:h-[calc(100svh-var(--banner-h))]">
         {/* Кадр. Поля растут с прокруткой, масштаб падает — картинка уходит вглубь. */}
         <div
