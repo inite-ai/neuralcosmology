@@ -25,7 +25,7 @@ export default function ScrollHero({ card, pills, caption = "PL. 01 · cosmic we
       const mobile = innerWidth < 768;
       const r = el.getBoundingClientRect();
       const span = r.height - innerHeight;
-      const p = reduce || span <= 0 ? 0 : Math.min(1, Math.max(0, -r.top / span));
+      const p = mobile || reduce || span <= 0 ? 0 : Math.min(1, Math.max(0, -r.top / span));
       el.style.setProperty("--p", p.toFixed(4));
       el.style.setProperty("--e", (p ** 1.7).toFixed(4));
       el.style.setProperty("--ix", mobile ? "5vw" : "22vw");
@@ -47,8 +47,8 @@ export default function ScrollHero({ card, pills, caption = "PL. 01 · cosmic we
   }, []);
 
   return (
-    <section ref={wrap} aria-label="Introduction" data-hero className="relative h-[165svh] md:h-[210vh]">
-      <div className="sticky top-[calc(3.5rem+var(--banner-h))] h-[calc(100svh-3.5rem-var(--banner-h))] overflow-hidden md:top-(--banner-h) md:h-[calc(100svh-var(--banner-h))]">
+    <section ref={wrap} aria-label="Introduction" data-hero className="relative pt-14 md:h-[210vh] md:pt-0">
+      <div className="relative overflow-hidden md:sticky md:top-(--banner-h) md:h-[calc(100svh-var(--banner-h))]">
         {/* Кадр. Поля растут с прокруткой, масштаб падает — картинка уходит вглубь. */}
         <div
           className="absolute overflow-hidden"
@@ -88,7 +88,7 @@ export default function ScrollHero({ card, pills, caption = "PL. 01 · cosmic we
         </div>
 
         {/* Карточка и «таблетки» навигации поверх кадра */}
-        <div className="relative z-10 mx-auto flex h-full max-w-[calc(var(--container-sheet)+5rem)] flex-col justify-end gap-6 px-4 pb-5 md:flex-row md:items-center md:justify-between md:px-10 md:pb-0">
+        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-3.5rem-var(--banner-h))] pt-14 md:h-full md:min-h-0 md:pt-0 max-w-[calc(var(--container-sheet)+5rem)] flex-col justify-end gap-6 px-4 pb-5 md:flex-row md:items-center md:justify-between md:px-10 md:pb-0">
           {card}
           {pills && <div className="hidden md:block">{pills}</div>}
         </div>

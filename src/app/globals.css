@@ -38,7 +38,7 @@
 
 /* Тёмная тема: по системе или .dark на <html>; .light принудительно светлая. */
 :root {
-  --banner-h: 2.25rem;
+  --banner-h: 2.75rem;
 }
 :root.banner-off {
   --banner-h: 0px;
