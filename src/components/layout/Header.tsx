@@ -24,6 +24,10 @@ export function Wordmark({ locale, className }: { locale: SupportedLocale; class
 
 export default function Header({ locale }: { locale: SupportedLocale }) {
   const pathname = usePathname();
+  return <PageHeader key={pathname} locale={locale} pathname={pathname} />;
+}
+
+function PageHeader({ locale, pathname }: { locale: SupportedLocale; pathname: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const dict = getDict(locale);
@@ -34,10 +38,7 @@ export default function Header({ locale }: { locale: SupportedLocale }) {
   // На главной (с md) шапка спрятана, пока виден scroll-hero — навигация живёт на кадре.
   const [heroPassed, setHeroPassed] = useState(!isHome);
   useEffect(() => {
-    if (!isHome) {
-      setHeroPassed(true);
-      return;
-    }
+    if (!isHome) return;
     const hero = document.querySelector("[data-hero]");
     const check = () => setHeroPassed(!hero || hero.getBoundingClientRect().bottom < 90);
     check();
@@ -56,7 +57,6 @@ export default function Header({ locale }: { locale: SupportedLocale }) {
   })();
   const switchHref = (l: SupportedLocale) => `/${l}${pathWithoutLocale === "/" ? "" : pathWithoutLocale}`;
 
-  useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     if (!open) return;
     const menu = dialog.current;
