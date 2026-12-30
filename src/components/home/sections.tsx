@@ -150,7 +150,7 @@ export function HomeDirections({ locale }: { locale: SupportedLocale }) {
               <Label>{h.directionsEyebrow[it.key]}</Label>
               <span className="label text-muted">{pad(i + 1)}</span>
             </div>
-            <h3 className="font-display text-[1.75rem] leading-tight md:text-3xl">{h.directionsTitle[it.key]}</h3>
+            <h3 className="font-display text-[clamp(1.375rem,7vw,1.75rem)] leading-tight hyphens-auto [overflow-wrap:anywhere] md:text-3xl">{h.directionsTitle[it.key]}</h3>
             <p className="text-fg-secondary text-base">{h.directionsBlurb[it.key]}</p>
             <span className="mt-auto pt-2 label text-fg group-hover:text-primary transition-colors">
               {h.exploreCta} →
